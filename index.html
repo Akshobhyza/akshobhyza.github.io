@@ -79,12 +79,76 @@ try {
 @media(max-width:620px){.theme-toggle{width:34px;height:34px}.nav{flex-wrap:wrap}.console-panel{padding:13px;gap:10px}.console-controls{gap:5px}.part-button,.demo-button{padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){#cursor-ring,.click-spark{display:none!important}.hero-art>svg{transform:none!important}.hero .dot{animation:none!important}.project-card:hover,.card:hover,.skill:hover{transform:none}}
 
+/* Glass surfaces and controls */
+:root{--glass-blur:18px;--glass-alpha:.68;--glass-edge:rgba(255,255,255,.68);--glass-tint:rgba(255,253,245,var(--glass-alpha));--glass-shadow:0 12px 32px rgba(34,49,32,.09),inset 0 1px 0 rgba(255,255,255,.55)}
+:root[data-theme="dark"]{--glass-edge:rgba(183,214,187,.22);--glass-tint:rgba(35,51,41,var(--glass-alpha));--glass-shadow:0 14px 36px rgba(0,0,0,.24),inset 0 1px 0 rgba(202,233,204,.12)}
+body{min-height:100vh;background-image:radial-gradient(ellipse at 12% 12%,rgba(163,198,111,.27),transparent 35%),radial-gradient(ellipse at 90% 32%,rgba(255,145,95,.20),transparent 35%),radial-gradient(ellipse at 38% 82%,rgba(118,183,169,.17),transparent 40%);background-attachment:fixed}
+[data-theme="dark"] body{background-image:radial-gradient(ellipse at 12% 12%,rgba(116,164,74,.19),transparent 35%),radial-gradient(ellipse at 90% 32%,rgba(217,105,61,.13),transparent 35%),radial-gradient(ellipse at 38% 82%,rgba(71,150,139,.15),transparent 40%)}
+header.top,.console-panel,.appearance-dock,.sim-shell,.project-card,.card,.skill,.feature,.theme-toggle,.filter button,.effect-toggle,.part-button,.demo-button,.preset,.sim-action{
+  background:var(--glass-tint);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(135%);backdrop-filter:blur(var(--glass-blur)) saturate(135%)
+}
+header.top{height:66px;margin:14px auto;border-radius:20px;padding:0 16px;position:relative;z-index:3}
+.hero{box-shadow:0 20px 45px rgba(21,35,24,.19),inset 0 1px 0 rgba(230,255,219,.2)}
+.hero:after,.sim-shell:before{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(225,247,219,.14);border-radius:inherit}
+.hero:after{z-index:1}
+[data-theme="dark"] .part-button[aria-pressed="true"],.part-button[aria-pressed="true"],.preset[aria-pressed="true"],.sim-action.primary-action{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:none}
+[data-theme="dark"] .part-button[aria-pressed="true"],[data-theme="dark"] .preset[aria-pressed="true"],[data-theme="dark"] .sim-action.primary-action{background:var(--lime);color:#17221f;border-color:var(--lime)}
+.appearance-dock{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:16px;border-radius:17px;padding:13px 17px}
+.dock-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dock-label{font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid var(--glass-edge);background:var(--swatch);box-shadow:inset 0 2px 4px #fff7,0 2px 5px #0002;position:relative}
+.swatch[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
+.range-wrap{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650}
+input[type="range"]{--progress:50%;appearance:none;-webkit-appearance:none;width:100%;height:7px;border-radius:20px;background:linear-gradient(to right,#86a855 0 var(--progress),var(--line) var(--progress) 100%);cursor:pointer;outline-offset:5px}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:19px;height:19px;border-radius:50%;background:var(--lime);border:2px solid #708852;box-shadow:0 2px 7px #0003}
+input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--lime);border:2px solid #708852}
+.dock-range{width:105px}
+.sim-shell{position:relative;border-radius:22px;padding:22px;margin-top:16px;overflow:hidden}
+.sim-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.sim-head h2{font-size:clamp(25px,3vw,38px);letter-spacing:-.05em;margin:4px 0}
+.sim-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.sim-body{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:stretch}
+.sim-stage{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;border-radius:17px;background:radial-gradient(ellipse at 50% 40%,#314a3b,#17251c 75%);overflow:hidden;color:#dbe6d5;border:1px solid #526a56}
+.sim-stage svg{width:100%;height:auto;max-height:360px;display:block}
+.sim-stage .stage-label{position:absolute;top:12px;left:14px;font-size:10px;letter-spacing:.12em;color:#c2d3bb}
+.sim-status{padding:10px 14px;font-size:12px;border-top:1px solid #516654;color:#d3dfce;display:flex;align-items:center;gap:8px}
+.sim-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#b8dc78;flex:none}
+.sim-status[data-warning="true"]:before{background:#ff8656}
+.sim-controls{display:flex;flex-direction:column;gap:11px;justify-content:center}
+.control-row{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center}
+.control-row label{font-size:13px;font-weight:700}
+.control-row output{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.control-row input{grid-column:1 / -1;margin:5px 0}
+.preset-row,.sim-actions{display:flex;gap:7px;flex-wrap:wrap}
+.preset,.sim-action{border-radius:100px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--ink)}
+.preset:hover,.sim-action:hover{border-color:#83a36b}
+.sim-actions{margin-top:3px}
+.sim-note{font-size:11px;color:var(--muted);margin:0;line-height:1.4}
+@media(max-width:760px){.sim-body{grid-template-columns:1fr}.sim-shell{padding:15px}.sim-stage svg{max-height:270px}}
+@media(max-width:620px){header.top{height:auto;margin:8px auto;padding:10px 12px}.appearance-dock{padding:11px}.dock-range{width:85px}}
+
+
+input[type="range"].dock-range{width:105px}
+.appearance-dock,.console-panel,.sim-shell{position:relative}
+@media(hover:hover) and (pointer:fine){
+  .appearance-dock:after,.console-panel:after,.sim-shell:after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+    background:radial-gradient(ellipse at var(--glass-x,20%) var(--glass-y,0%),rgba(255,255,255,.28),transparent 48%);
+    transition:opacity .25s
+  }
+  .appearance-dock:hover:after,.console-panel:hover:after,.sim-shell:hover:after{opacity:1}
+  [data-theme="dark"] .appearance-dock:after,[data-theme="dark"] .console-panel:after,[data-theme="dark"] .sim-shell:after{background:radial-gradient(ellipse at var(--glass-x,20%) var(--glass-y,0%),rgba(220,255,218,.12),transparent 48%)}
+  [data-effects="off"] .appearance-dock:after,[data-effects="off"] .console-panel:after,[data-effects="off"] .sim-shell:after{display:none}
+}
+@media(max-width:620px){input[type="range"].dock-range{width:85px}}
+
 </style>
 </head>
 <body>
 <header class="wrap top">
 <a class="brand" href="#home" aria-label="Akshobhya Kulkarni home"><span class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 25 14 6h4l10 19h-5l-3-6H11l-3 6z" fill="currentColor"/><path d="m13 15 3-6 3 6z" fill="#17221f"/></svg></span>Akshobhya Kulkarni</a>
-<nav class="nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a class="contact" href="https://github.com/Akshobhyza" target="_blank" rel="noopener">GitHub ↗</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme (T)"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z"/></svg></button></nav>
+<nav class="nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#lab">Lab</a><a href="#experience">Experience</a><a href="#about">About</a><a class="contact" href="https://github.com/Akshobhyza" target="_blank" rel="noopener">GitHub ↗</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme (T)"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z"/></svg></button></nav>
 </header>
 <main class="wrap" id="home">
 <section class="hero" aria-labelledby="hero-title">
@@ -171,6 +235,56 @@ try {
 <button class="demo-button" type="button" id="run-demo">▷ Run demo</button>
 <p class="console-readout" id="console-readout" aria-live="polite">Explore the concept drawing. Select a part to see what it does.</p>
 </section>
+<section class="appearance-dock" aria-label="Appearance controls">
+<div class="dock-group"><span class="dock-label mono">Glass lab</span>
+<button class="swatch" type="button" data-accent="lime" style="--swatch:#cce77c" aria-label="Lime accent" aria-pressed="true" title="Lime"></button>
+<button class="swatch" type="button" data-accent="cyan" style="--swatch:#87e1ed" aria-label="Cyan accent" aria-pressed="false" title="Cyan"></button>
+<button class="swatch" type="button" data-accent="amber" style="--swatch:#ffd078" aria-label="Amber accent" aria-pressed="false" title="Amber"></button>
+</div>
+<div class="dock-group range-wrap"><label for="glass-strength">Glass blur</label><input class="dock-range" id="glass-strength" type="range" min="0" max="32" value="18"><output id="glass-value" for="glass-strength">18 px</output></div>
+</section>
+<section class="sim-shell" id="lab" aria-labelledby="sim-title">
+<div class="sim-head"><div><div class="section-no">Hands on / ATLAS</div><h2 id="sim-title">Robot arm sandbox</h2><p>Try a pose, adjust the joints, or play a slow motion sweep.</p></div>
+<div class="preset-row" role="group" aria-label="Arm pose presets">
+<button class="preset" type="button" data-pose="rest" aria-pressed="false">Rest</button>
+<button class="preset" type="button" data-pose="reach" aria-pressed="false">Reach</button>
+<button class="preset" type="button" data-pose="inspect" aria-pressed="false">Inspect</button>
+</div></div>
+<div class="sim-body">
+<div class="sim-stage">
+<span class="stage-label mono">ATLAS / SIMULATION</span>
+<svg viewBox="0 0 440 320" role="img" aria-label="Interactive side view of the robot arm">
+<defs>
+<pattern id="sim-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#a5bea4" stroke-opacity=".17"/></pattern>
+<linearGradient id="sim-metal" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffae75"/><stop offset=".5" stop-color="#f47746"/><stop offset="1" stop-color="#b5482c"/></linearGradient>
+</defs>
+<rect width="440" height="320" fill="url(#sim-grid)"/>
+<path d="M22 259H418" stroke="#9aaf99" stroke-width="1.5" stroke-dasharray="5 5"/>
+<g fill="#697e6d" stroke="#a9bca7" stroke-width="2"><path d="M87 232h159l13 18H75z"/><rect x="108" y="215" width="124" height="18" rx="5"/><path d="M151 215v-12h38v12z"/></g>
+<g fill="#26372c" stroke="#91a58e" stroke-width="3"><circle cx="104" cy="249" r="15"/><circle cx="230" cy="249" r="15"/><circle cx="104" cy="249" r="5"/><circle cx="230" cy="249" r="5"/></g>
+<g id="sim-shoulder"><rect x="0" y="-10" width="82" height="20" rx="8" fill="url(#sim-metal)" stroke="#ffb481" stroke-width="2"/><path d="M18 0h46" stroke="#9c4029" stroke-width="4" stroke-linecap="round"/><circle r="13" fill="#f47746" stroke="#ffb481" stroke-width="2"/><circle r="6" fill="#334639" stroke="#829681" stroke-width="2"/></g>
+<g id="sim-elbow"><rect x="0" y="-8" width="70" height="16" rx="7" fill="url(#sim-metal)" stroke="#ffb481" stroke-width="2"/><path d="M17 0h37" stroke="#9c4029" stroke-width="3" stroke-linecap="round"/><circle r="12" fill="#f47746" stroke="#ffb481" stroke-width="2"/><circle r="5" fill="#334639" stroke="#829681" stroke-width="2"/></g>
+<g id="sim-wrist"><rect x="0" y="-7" width="36" height="14" rx="5" fill="#9aac9b" stroke="#d1dccb" stroke-width="2"/><circle r="10" fill="#f47746" stroke="#ffb481" stroke-width="2"/><circle r="4" fill="#334639"/></g>
+<g id="sim-gripper"><rect x="-5" y="-8" width="15" height="16" rx="4" fill="#94a897" stroke="#d1dccb" stroke-width="2"/>
+<g id="jaw-top"><path d="M4 -5 22 -6 30 -1 27 3 17 0 4 2z" fill="#9aac9b" stroke="#d1dccb" stroke-width="1.5"/></g>
+<g id="jaw-bottom"><path d="M4 5 22 6 30 1 27 -3 17 0 4 -2z" fill="#778e7b" stroke="#b5c8b3" stroke-width="1.5"/></g>
+</g>
+<path id="sim-trace" fill="none" stroke="#cce77c" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6"/>
+</svg>
+<div class="sim-status mono" id="sim-status" aria-live="polite">Pose ready</div>
+</div>
+<div class="sim-controls">
+<div class="control-row"><label for="joint-shoulder">Shoulder · servo5 / servo6</label><output for="joint-shoulder" id="out-shoulder"></output><input id="joint-shoulder" type="range" min="25" max="135" value="57" data-joint="shoulder"></div>
+<div class="control-row"><label for="joint-elbow">Elbow · servo4</label><output for="joint-elbow" id="out-elbow"></output><input id="joint-elbow" type="range" min="-120" max="95" value="-75" data-joint="elbow"></div>
+<div class="control-row"><label for="joint-wrist">Wrist tilt · servo3</label><output for="joint-wrist" id="out-wrist"></output><input id="joint-wrist" type="range" min="-85" max="85" value="-18" data-joint="wrist"></div>
+<div class="control-row"><label for="joint-roll">Wrist rotation · servo2</label><output for="joint-roll" id="out-roll"></output><input id="joint-roll" type="range" min="-90" max="90" value="0" data-joint="roll"></div>
+<div class="control-row"><label for="joint-grip">Gripper · servo1</label><output for="joint-grip" id="out-grip"></output><input id="joint-grip" type="range" min="0" max="100" value="60" data-joint="grip"></div>
+<div class="control-row"><label for="sim-speed">Sweep speed</label><output for="sim-speed" id="out-speed">1.0×</output><input id="sim-speed" type="range" min="0.5" max="2" step=".1" value="1"></div>
+<div class="sim-actions"><button class="sim-action primary-action" id="sim-play" type="button" aria-pressed="false">▷ Play sweep</button><button class="sim-action" id="sim-reset" type="button">Reset pose</button></div>
+<p class="sim-note">This is a visual model with sample angles. It does not control the physical robot or check real servo limits.</p>
+</div></div>
+</section>
+
 <section class="section" id="work">
 <div class="section-head"><div><div class="section-no">01 / Selected work</div><h2>Selected projects</h2></div><p class="section-intro">Robotics and web projects built to explore how hardware, vision, and software fit together.</p></div>
 <article class="feature">
@@ -343,6 +457,135 @@ document.addEventListener('pointerdown',e=>{
 reduced.addEventListener('change',()=>{if(!effectsAllowed())hideCursor()});
 finePointer.addEventListener('change',()=>{if(!effectsAllowed())hideCursor()});
 updateEffects();
+
+// Glass lab
+const glassRange=document.querySelector('#glass-strength');
+const glassValue=document.querySelector('#glass-value');
+const accentButtons=[...document.querySelectorAll('[data-accent]')];
+const accents={lime:'#cce77c',cyan:'#87e1ed',amber:'#ffd078'};
+function savePreference(key,value){try{localStorage.setItem(key,value)}catch(_){}}
+function readPreference(key){try{return localStorage.getItem(key)}catch(_){return null}}
+function progress(input){
+  const min=Number(input.min),max=Number(input.max);
+  input.style.setProperty('--progress',((Number(input.value)-min)/(max-min)*100)+'%');
+}
+function setAccent(name){
+  if(!Object.hasOwn(accents,name))name='lime';
+  root.style.setProperty('--lime',accents[name]);
+  accentButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.accent===name)));
+  savePreference('ak-accent',name);
+}
+function setGlass(value){
+  const v=Math.max(0,Math.min(32,Number(value)||0));
+  glassRange.value=String(v);
+  root.style.setProperty('--glass-blur',v+'px');
+  root.style.setProperty('--glass-alpha',String(.9-v*.009));
+  glassValue.textContent=v+' px';
+  progress(glassRange);
+  savePreference('ak-glass',String(v));
+}
+accentButtons.forEach(b=>b.addEventListener('click',()=>setAccent(b.dataset.accent)));
+glassRange.addEventListener('input',()=>setGlass(glassRange.value));
+setAccent(readPreference('ak-accent')||'lime');
+setGlass(readPreference('ak-glass')??18);
+// Planar forward kinematics for the illustration.
+const jointInputs=[...document.querySelectorAll('[data-joint]')];
+const speedInput=document.querySelector('#sim-speed');
+const presetButtons=[...document.querySelectorAll('[data-pose]')];
+const playButton=document.querySelector('#sim-play');
+const statusLine=document.querySelector('#sim-status');
+const poses={
+  rest:{shoulder:125,elbow:-115,wrist:-55,roll:0,grip:20},
+  reach:{shoulder:28,elbow:-28,wrist:0,roll:0,grip:85},
+  inspect:{shoulder:88,elbow:-75,wrist:55,roll:45,grip:45}
+};
+const initial={shoulder:57,elbow:-75,wrist:-18,roll:0,grip:60};
+let pose={...initial},activePreset='',playing=false,animation=0,startTime=0,trace=[];
+const shoulderGroup=document.querySelector('#sim-shoulder');
+const elbowGroup=document.querySelector('#sim-elbow');
+const wristGroup=document.querySelector('#sim-wrist');
+const gripGroup=document.querySelector('#sim-gripper');
+const tracePath=document.querySelector('#sim-trace');
+function nextPoint(p,length,angle){
+  const r=angle*Math.PI/180;
+  return {x:p.x+length*Math.cos(r),y:p.y-length*Math.sin(r)};
+}
+function place(group,p,angle){
+  group.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+(-angle)+')');
+}
+function renderPose(addTrace=true){
+  const a={x:170,y:207}, b=nextPoint(a,82,pose.shoulder);
+  const angle2=pose.shoulder+pose.elbow, c=nextPoint(b,70,angle2);
+  const angle3=angle2+pose.wrist, d=nextPoint(c,36,angle3);
+  const tip=nextPoint(d,26,angle3);
+  place(shoulderGroup,a,pose.shoulder);place(elbowGroup,b,angle2);
+  place(wristGroup,c,angle3);place(gripGroup,d,angle3);
+  const opening=pose.grip*.22;
+  const rollFactor=Math.max(.18,Math.cos(pose.roll*Math.PI/180));
+  document.querySelector('#jaw-top').setAttribute('transform','rotate('+(-opening)+' 4 -5) scale(1 '+rollFactor+')');
+  document.querySelector('#jaw-bottom').setAttribute('transform','rotate('+opening+' 4 5) scale(1 '+rollFactor+')');
+  if(addTrace){
+    const last=trace[trace.length-1];
+    if(!last || Math.hypot(last.x-tip.x,last.y-tip.y)>1){
+      trace.push(tip);if(trace.length>45)trace.shift();
+    }
+  }
+  tracePath.setAttribute('d',trace.length>1?'M'+trace.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L'):'');
+  const collision=[b,c,d,tip].some(p=>p.y>255 || (p.x>84&&p.x<253&&p.y>218));
+  statusLine.dataset.warning=String(collision);
+  statusLine.textContent=collision?'Possible contact with the base or floor':'Pose ready · tip '+Math.round(tip.x-a.x)+', '+Math.round(a.y-tip.y)+' units';
+  jointInputs.forEach(input=>{
+    const key=input.dataset.joint;
+    input.value=String(Math.round(pose[key]));
+    document.querySelector('#out-'+key).textContent=Math.round(pose[key])+(key==='grip'?'%':'°');
+    progress(input);
+  });
+  presetButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pose===activePreset)));
+}
+function stopSweep(){
+  playing=false;if(animation)cancelAnimationFrame(animation);animation=0;startTime=0;
+  playButton.textContent='▷ Play sweep';playButton.setAttribute('aria-pressed','false');
+}
+function sweep(time){
+  if(!playing)return;
+  if(!startTime)startTime=time;
+  const t=(time-startTime)/1000*Number(speedInput.value);
+  pose={shoulder:72+40*Math.sin(t*1.1),elbow:-65+42*Math.sin(t*1.1+.8),
+    wrist:-15+32*Math.sin(t*1.1+1.6),roll:65*Math.sin(t*.8),grip:50+45*Math.sin(t*1.4)};
+  renderPose();animation=requestAnimationFrame(sweep);
+}
+jointInputs.forEach(input=>input.addEventListener('input',()=>{
+  stopSweep();activePreset='';pose[input.dataset.joint]=Number(input.value);renderPose();
+}));
+presetButtons.forEach(b=>b.addEventListener('click',()=>{
+  stopSweep();activePreset=b.dataset.pose;pose={...poses[activePreset]};trace=[];renderPose();
+}));
+playButton.addEventListener('click',()=>{
+  if(playing){stopSweep();return;}
+  if(reduced.matches){
+    statusLine.textContent='Motion is reduced. Use the pose presets or sliders.';
+    return;
+  }
+  activePreset='';trace=[];playing=true;startTime=0;
+  playButton.textContent='Ⅱ Pause sweep';playButton.setAttribute('aria-pressed','true');
+  animation=requestAnimationFrame(sweep);
+});
+document.querySelector('#sim-reset').addEventListener('click',()=>{
+  stopSweep();pose={...initial};activePreset='';trace=[];renderPose();
+});
+speedInput.addEventListener('input',()=>{document.querySelector('#out-speed').textContent=Number(speedInput.value).toFixed(1)+'×';progress(speedInput)});
+reduced.addEventListener('change',()=>{if(reduced.matches)stopSweep()});
+progress(speedInput);renderPose(false);
+
+
+document.querySelectorAll('.appearance-dock,.console-panel,.sim-shell').forEach(panel=>{
+  panel.addEventListener('pointermove',e=>{
+    if(!effectsAllowed())return;
+    const r=panel.getBoundingClientRect();
+    panel.style.setProperty('--glass-x',(e.clientX-r.left)+'px');
+    panel.style.setProperty('--glass-y',(e.clientY-r.top)+'px');
+  });
+});
 
 </script>
 </body>
