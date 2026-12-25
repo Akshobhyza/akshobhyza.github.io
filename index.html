@@ -143,18 +143,89 @@ input[type="range"].dock-range{width:105px}
 }
 @media(max-width:620px){input[type="range"].dock-range{width:85px}}
 
+/* Full width interactive typography */
+html{overflow-x:hidden}
+@supports(overflow:clip){html{overflow-x:clip}}
+.name-banner{
+  width:100vw;margin:0 0 24px calc(50% - 50vw);padding:12px clamp(16px,3vw,65px) 14px;
+  position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at var(--spot-x,50%) var(--spot-y,48%),rgba(173,206,112,.22),transparent 46%);
+}
+.name-banner:after{content:"";position:absolute;bottom:0;left:clamp(16px,3vw,65px);right:clamp(16px,3vw,65px);height:1px;background:linear-gradient(90deg,var(--line),#92ac60,var(--line));opacity:.8}
+.name-meta,.name-footer,.name-tools,.name-meta span{display:flex;align-items:center}
+.name-meta,.name-footer{justify-content:space-between;gap:12px}
+.name-meta,.name-focus{font-size:10px;font-weight:750;letter-spacing:.15em;color:var(--muted)}
+.name-meta span{gap:8px}
+.name-beacon{width:8px;height:8px;border-radius:50%;background:#89a651;box-shadow:0 0 0 3px #90a95430}
+.name-line{
+  position:relative;display:flex;align-items:baseline;justify-content:space-between;
+  width:100%;font-size:9.6vw;line-height:1.12;font-weight:900;letter-spacing:-.065em;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  margin:12px 0 3px;white-space:nowrap;user-select:none;touch-action:pan-y;
+}
+.name-char{
+  display:inline-block;position:relative;letter-spacing:inherit;pointer-events:none;
+  color:#293e2e;background:linear-gradient(180deg,#1b3024 5%,#426447 47%,#233d2b 76%,#152b20 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  transform:translate(var(--shift,0px),var(--lift,0px)) rotate(var(--turn,0deg)) scale(var(--scale,1));
+  transform-origin:50% 82%;will-change:transform;
+}
+[data-theme="dark"] .name-char{background-image:linear-gradient(180deg,#f3f7e8 5%,var(--lime) 52%,#9bb89b 100%)}
+.name-space{width:.22em;flex:none}
+.name-footer{margin-top:2px}
+.name-focus{color:var(--muted);letter-spacing:.1em}
+.name-tools{gap:7px}
+.name-control{
+  border:1px solid var(--glass-edge);border-radius:100px;padding:6px 12px;
+  color:var(--ink);background:var(--glass-tint);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(var(--glass-blur));backdrop-filter:blur(var(--glass-blur));
+  font-size:12px;font-weight:700;transition:transform .18s,border-color .18s
+}
+.name-control:hover{transform:translateY(-2px);border-color:#89a651}
+.name-control[aria-pressed="false"]{color:var(--muted);box-shadow:none}
+.name-char.wave{animation:nameWave .65s cubic-bezier(.22,.8,.28,1) both;animation-delay:var(--wave-delay,0ms)}
+@keyframes nameWave{
+  0%,100%{transform:translateY(0) scale(1) rotate(0)}
+  38%{transform:translateY(-.13em) scale(1.17) rotate(-5deg)}
+  65%{transform:translateY(.035em) scale(.97) rotate(2deg)}
+}
+#reading-progress{position:fixed;z-index:10000;top:0;left:0;height:3px;width:100%;background:var(--lime);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.hero h2{font-size:clamp(46px,5.2vw,83px);line-height:.99;letter-spacing:-.065em;margin:24px 0 20px;font-weight:780}
+.hero h2 em{font-style:normal;color:var(--lime)}
+@media(max-width:850px){.hero h2{font-size:clamp(39px,6vw,54px)}}
+@media(max-width:620px){
+  .name-banner{padding-top:7px;margin-bottom:16px}
+  .name-meta,.name-focus{font-size:9px;letter-spacing:.08em}
+  .name-hint{display:none!important}
+  .name-line{margin:10px 0 2px;line-height:1.18}
+  .name-control{padding:5px 9px;font-size:11px}
+  .hero h2{font-size:49px;margin:18px 0 13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .name-char,.name-char.wave{transform:none!important;animation:none!important;will-change:auto}
+  .name-control:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
 <header class="wrap top">
-<a class="brand" href="#home" aria-label="Akshobhya Kulkarni home"><span class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 25 14 6h4l10 19h-5l-3-6H11l-3 6z" fill="currentColor"/><path d="m13 15 3-6 3 6z" fill="#17221f"/></svg></span>Akshobhya Kulkarni</a>
+<a class="brand" href="#home" aria-label="Akshobhya Kulkarni home"><span class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 25 14 6h4l10 19h-5l-3-6H11l-3 6z" fill="currentColor"/><path d="m13 15 3-6 3 6z" fill="#17221f"/></svg></span>Portfolio</a>
 <nav class="nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#lab">Lab</a><a href="#experience">Experience</a><a href="#about">About</a><a class="contact" href="https://github.com/Akshobhyza" target="_blank" rel="noopener">GitHub ↗</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme (T)"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z"/></svg></button></nav>
 </header>
 <main class="wrap" id="home">
+<section class="name-banner" aria-label="Interactive name display">
+<div class="name-meta mono"><span><i class="name-beacon"></i> AK / ENGINEERING PORTFOLIO</span><span class="name-hint">Move across the letters</span></div>
+<h1 class="name-line" id="name-line" aria-label="Akshobhya Kulkarni">
+<span class="name-char" aria-hidden="true">A</span><span class="name-char" aria-hidden="true">k</span><span class="name-char" aria-hidden="true">s</span><span class="name-char" aria-hidden="true">h</span><span class="name-char" aria-hidden="true">o</span><span class="name-char" aria-hidden="true">b</span><span class="name-char" aria-hidden="true">h</span><span class="name-char" aria-hidden="true">y</span><span class="name-char" aria-hidden="true">a</span><span class="name-space" aria-hidden="true"></span><span class="name-char" aria-hidden="true">K</span><span class="name-char" aria-hidden="true">u</span><span class="name-char" aria-hidden="true">l</span><span class="name-char" aria-hidden="true">k</span><span class="name-char" aria-hidden="true">a</span><span class="name-char" aria-hidden="true">r</span><span class="name-char" aria-hidden="true">n</span><span class="name-char" aria-hidden="true">i</span>
+</h1>
+<div class="name-footer"><span class="name-focus mono" aria-hidden="true">TYPE / INTERACTIVE</span><div class="name-tools"><button class="name-control" id="magnet-toggle" type="button" aria-pressed="true">◎ Magnify</button><button class="name-control" id="name-wave" type="button">〰 Wave</button></div></div>
+</section>
+
 <section class="hero" aria-labelledby="hero-title">
 <div class="hero-copy">
 <div class="eyebrow"><span class="dot"></span> Robotics · CAD · Software</div>
-<h1 id="hero-title">I build robots<br>that <em>move ideas.</em></h1>
+<h2 id="hero-title">I build robots<br>that <em>move ideas.</em></h2>
 <p>I’m Akshobhya, a student builder interested in autonomous robots, mechanical design, and making engineering easier to learn.</p>
 <div class="actions"><a class="btn primary" href="#work">Explore my work <span class="arrow">↗</span></a><a class="btn secondary" href="#about">About me <span class="arrow">↓</span></a></div>
 </div>
@@ -333,6 +404,7 @@ input[type="range"].dock-range{width:105px}
 </main>
 <footer class="wrap footer"><span>Akshobhya Kulkarni · Engineering portfolio</span><div class="footer-tools"><button class="effect-toggle" id="effect-toggle" type="button" aria-pressed="true"><span class="switch-dot"></span> Visual effects on</button><a href="#home">Back to top ↑</a></div></footer>
 <div id="cursor-ring" aria-hidden="true"></div>
+<div id="reading-progress" aria-hidden="true"></div>
 <script>
 const filters=document.querySelectorAll('[data-filter]');
 filters.forEach(button=>button.addEventListener('click',()=>{
@@ -586,6 +658,107 @@ document.querySelectorAll('.appearance-dock,.console-panel,.sim-shell').forEach(
     panel.style.setProperty('--glass-y',(e.clientY-r.top)+'px');
   });
 });
+
+// Interactive typography
+const nameLine=document.querySelector('#name-line');
+const nameBanner=document.querySelector('.name-banner');
+const letters=[...nameLine.querySelectorAll('.name-char')];
+const magnetButton=document.querySelector('#magnet-toggle');
+const waveButton=document.querySelector('#name-wave');
+const focusLabel=document.querySelector('.name-focus');
+let magnet=readPreference('ak-magnet')!=='off', nameFrame=0, pointerX=-10000, pointerY=-10000;
+let letterCenters=[], letterSize=80, nameWidth=0, values=letters.map(()=>({scale:1,lift:0,turn:0,shift:0}));
+function fitName(){
+  const width=nameLine.clientWidth;
+  if(!width || width===nameWidth)return;
+  nameWidth=width;
+  nameLine.style.fontSize='100px';
+  const natural=[...nameLine.children].reduce((sum,el)=>sum+el.offsetWidth,0);
+  letterSize=Math.min(260,100*width/Math.max(1,natural)*.99);
+  nameLine.style.fontSize=letterSize+'px';
+  letterCenters=letters.map(el=>el.offsetLeft+el.offsetWidth/2);
+}
+function updateMagnet(){
+  magnetButton.setAttribute('aria-pressed',String(magnet));
+  magnetButton.textContent=magnet?'◎ Magnify':'◎ Magnify off';
+  if(!magnet)releaseName();
+  savePreference('ak-magnet',magnet?'on':'off');
+}
+function animateName(){
+  nameFrame=0;
+  let moving=false;
+  const rect=nameLine.getBoundingClientRect();
+  const enabled=magnet && effectsAllowed() && pointerX>=0;
+  const localX=pointerX-rect.left, localY=pointerY-rect.top;
+  const radius=Math.max(32,letterSize*.88);
+  let nearest=-1,nearDistance=Infinity;
+  letters.forEach((el,i)=>{
+    const dx=localX-letterCenters[i],dy=localY-rect.height*.52;
+    const distance=Math.hypot(dx,dy*.6);
+    const influence=enabled?Math.exp(-(distance*distance)/(2*radius*radius)):0;
+    if(enabled && distance<nearDistance){nearDistance=distance;nearest=i;}
+    const target={scale:1+.38*influence,lift:-letterSize*.065*influence,turn:Math.max(-5,Math.min(5,dx/radius*4))*influence,shift:dx/radius*influence*letterSize*.22};
+    const v=values[i];
+    ['scale','lift','turn','shift'].forEach(key=>{
+      v[key]+=(target[key]-v[key])*.22;
+      if(Math.abs(target[key]-v[key])>.005)moving=true;
+    });
+    el.style.setProperty('--scale',v.scale.toFixed(4));
+    el.style.setProperty('--lift',v.lift.toFixed(2)+'px');
+    el.style.setProperty('--turn',v.turn.toFixed(2)+'deg');
+    el.style.setProperty('--shift',v.shift.toFixed(2)+'px');
+    el.style.zIndex=String(Math.round((v.scale-1)*100));
+  });
+  focusLabel.textContent=nearest>=0?'FOCUS / '+letters[nearest].textContent.toUpperCase():'TYPE / INTERACTIVE';
+  if(moving)nameFrame=requestAnimationFrame(animateName);
+}
+function scheduleName(){if(!nameFrame)nameFrame=requestAnimationFrame(animateName)}
+function releaseName(){
+  pointerX=-10000;pointerY=-10000;
+  nameBanner.style.removeProperty('--spot-x');nameBanner.style.removeProperty('--spot-y');
+  scheduleName();
+}
+function trackName(e){
+  if(e.pointerType!=='mouse' || !magnet || !effectsAllowed())return;
+  pointerX=e.clientX;pointerY=e.clientY;
+  const r=nameBanner.getBoundingClientRect();
+  nameBanner.style.setProperty('--spot-x',(e.clientX-r.left)+'px');
+  nameBanner.style.setProperty('--spot-y',(e.clientY-r.top)+'px');
+  scheduleName();
+}
+nameLine.addEventListener('pointermove',trackName);
+nameLine.addEventListener('pointerenter',trackName);
+nameLine.addEventListener('pointerdown',trackName);
+nameLine.addEventListener('pointerleave',releaseName);
+window.addEventListener('blur',releaseName);
+window.addEventListener('scroll',()=>{if(pointerX>=0)releaseName()},{passive:true});
+magnetButton.addEventListener('click',()=>{magnet=!magnet;updateMagnet()});
+function waveName(){
+  if(reduced.matches)return;
+  letters.forEach((el,i)=>{
+    el.classList.remove('wave');el.style.setProperty('--wave-delay',(i*32)+'ms');
+  });
+  // Restart the animation when the button is pressed again.
+  void nameLine.offsetWidth;
+  letters.forEach(el=>el.classList.add('wave'));
+}
+letters.forEach(el=>el.addEventListener('animationend',()=>el.classList.remove('wave')));
+waveButton.addEventListener('click',waveName);
+nameLine.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')waveName()});
+fitName();updateMagnet();
+if('ResizeObserver' in window){
+  new ResizeObserver(()=>{if(nameLine.clientWidth!==nameWidth)fitName()}).observe(nameBanner);
+}else window.addEventListener('resize',fitName);
+if(document.fonts && document.fonts.ready)document.fonts.ready.then(()=>{nameWidth=0;fitName()});
+const progressBar=document.querySelector('#reading-progress');
+let scrollFrame=0;
+function updateReading(){
+  scrollFrame=0;
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  progressBar.style.transform='scaleX('+(max>0?Math.min(1,window.scrollY/max):0)+')';
+}
+window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateReading)},{passive:true});
+window.addEventListener('resize',updateReading);updateReading();
 
 </script>
 </body>
